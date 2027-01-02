@@ -23,6 +23,30 @@
 
 ---
 
+### 🎨 Portfolio & Wing Dash
+
+This repository holds my personal portfolio site — a handwritten-feeling page
+set in Caveat, Patrick Hand, Kalam, Gochi Hand, Architects Daughter and
+Excalifont — plus **Wing Dash**, a little tap-to-fly game I drew, coded and
+tuned from scratch.
+
+- 🕹️ **Play Wing Dash:** <https://heyogeshcode.github.io/wing-dash/> (also linked from the portfolio's **Play** section)
+- 🐦 One button, one determined bird, a sky full of giant pencils. No build step, no libraries, and every sound is synthesized in the browser.
+- 💾 Best score, top five runs, games played and mute preference stay in a cookie on your device.
+- ⌨️ **Controls:** tap / click / `Space` / `↑` to flap, `Esc` to pause, `M` to mute.
+- 🖥️ **Run the site locally:**
+
+```bash
+python3 server.py
+# http://localhost:8000/           → portfolio
+# http://localhost:8000/wing-dash/ → game
+```
+
+The game's controls, architecture and credits are documented in
+[`wing-dash/README.md`](wing-dash/README.md).
+
+---
+
 ### 🌐 Connect with Me
 
 <p align="center">

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="color-scheme" content="light only">
+    <meta name="theme-color" content="#eef2ff">
+    <meta name="description" content="Wing Dash — a tiny, original one-button sky game by Yogesh Yadav (heyogeshcode). Tap, click or press Space to guide a determined little bird through the pencil gates.">
+    <meta name="author" content="Yogesh Yadav">
+    <title>Wing Dash — a tiny sky break | heyogeshcode</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231847f2'/%3E%3Cpath d='M14 37c10-2 17-9 22-19 6 5 11 11 14 20-8-2-14-2-20 1-5 3-10 5-18 5 6-2 10-4 13-7-4 1-8 1-11 0Z' fill='%23ffe27a' stroke='%23ffffff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&amp;family=Caveat:wght@400..700&amp;family=Gochi+Hand&amp;family=Kalam:wght@400;700&amp;family=Patrick+Hand&amp;display=swap">
+    <link rel="preload" href="../assets/fonts/Excalifont-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-home">
+    <a class="skip-link" href="#main">Skip to the game</a>
+
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-shell">
+            <a class="brand" href="../index.html" aria-label="Yogesh Yadav — back to portfolio">
+                <span class="brand-mark" aria-hidden="true">y</span>
+                <span class="brand-name">Yogesh Yadav</span>
+            </a>
+
+            <nav class="game-nav" aria-label="Game navigation">
+                <a class="nav-link" href="../index.html#play">Portfolio</a>
+                <span class="nav-divider" aria-hidden="true"></span>
+                <a class="nav-link nav-social" href="https://github.com/heyogeshcode" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">
+                    GitHub
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- HOME -->
+        <section class="screen home is-active" id="homeScreen" aria-labelledby="gameTitle">
+            <div class="container home-wrap">
+                <header class="home-head">
+                    <p class="hand-note">
+                        a tiny sky break
+                        <svg class="hand-squiggle" viewBox="0 0 118 12" fill="none" aria-hidden="true"><path d="M3 8.5c13-6 24-5 37-1s24 4 37-1 24-5 38 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                    </p>
+                    <h1 class="game-title" id="gameTitle">Wing <span class="title-highlight">Dash</span></h1>
+                    <p class="home-tagline">One tap, one determined little bird, and a sky full of giant pencils.</p>
+                </header>
+
+                <div class="stage-wrap">
+                    <span class="stage-tape" aria-hidden="true"></span>
+                    <div class="stage-card" id="previewStage">
+                        <canvas class="preview-canvas" id="previewCanvas" aria-hidden="true"></canvas>
+
+                        <div class="preview-badge preview-badge-best" aria-label="Best score">
+                            <span>Best</span>
+                            <strong id="homeBest">0</strong>
+                        </div>
+                        <div class="preview-badge preview-badge-runs" aria-label="Games played">
+                            <span>Runs</span>
+                            <strong id="homeGames">0</strong>
+                        </div>
+
+                        <div class="stage-cta">
+                            <button class="btn btn-primary btn-start" id="startBtn" type="button">
+                                Start the Game
+                                <span class="btn-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.2 5.4c0-1 1.1-1.6 2-1.1l10 6.3c.8.5.8 1.7 0 2.2l-10 6.5c-.9.6-2-.1-2-1.1V5.4Z"/></svg>
+                                </span>
+                            </button>
+                            <p class="stage-hint">Tap, click, <kbd>Space</kbd> or <kbd>↑</kbd> to flap</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="home-meta">
+                    <div class="top-runs" aria-label="Your top five runs">
+                        <span class="top-runs-label">top runs</span>
+                        <div class="top-runs-list" id="topRuns">
+                            <span class="run-chip is-empty">—</span>
+                            <span class="run-chip is-empty">—</span>
+                            <span class="run-chip is-empty">—</span>
+                            <span class="run-chip is-empty">—</span>
+                            <span class="run-chip is-empty">—</span>
+                        </div>
+                    </div>
+                    <a class="back-link" href="../index.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+                        Back to portfolio
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- GAME LAYER (covers the page while playing so taps never scroll or zoom) -->
+    <div class="game-layer" id="gameLayer" hidden>
+        <canvas class="game-canvas" id="gameCanvas" tabindex="-1" aria-label="Wing Dash playfield. Tap, click, or press Space or Up Arrow to flap."></canvas>
+
+        <div class="game-hud" id="gameHud">
+            <div class="hud-side hud-left">
+                <button class="hud-btn" id="homeBtn" type="button" aria-label="Leave the run and return home" title="Home">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6.5 10v9.5h11V10M10 19.5v-5h4v5"/></svg>
+                </button>
+            </div>
+
+            <div class="hud-score" id="hudScore" aria-live="off">
+                <span>score</span>
+                <strong id="scoreValue">0</strong>
+            </div>
+
+            <div class="hud-side hud-right">
+                <div class="hud-best" aria-label="Best score">
+                    <span>best</span>
+                    <strong id="gameBest">0</strong>
+                </div>
+                <button class="hud-btn" id="muteBtn" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+                    <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4v-5Z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
+                    <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4v-5Z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>
+                </button>
+                <button class="hud-btn" id="pauseBtn" type="button" aria-label="Pause game" aria-pressed="false" title="Pause game">
+                    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.4"/><rect x="13.5" y="5" width="4" height="14" rx="1.4"/></svg>
+                    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 5.4c0-1 1.1-1.6 2-1.1l10 6.3c.8.5.8 1.7 0 2.2l-10 6.5c-.9.6-2-.1-2-1.1V5.4Z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="flap-hint" id="flapHint" aria-hidden="true">Tap, click or press <kbd>Space</kbd> to flap</div>
+
+        <!-- PAUSE -->
+        <div class="overlay" id="pauseOverlay" hidden>
+            <div class="overlay-card pause-card" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+                <span class="hand-note">taking a breather</span>
+                <h2 id="pauseTitle">Paused</h2>
+                <p class="overlay-copy">The sky will wait. Your run is safe right here.</p>
+                <div class="overlay-actions">
+                    <button class="btn btn-primary" id="resumeBtn" type="button">
+                        Resume
+                        <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.2 5.4c0-1 1.1-1.6 2-1.1l10 6.3c.8.5.8 1.7 0 2.2l-10 6.5c-.9.6-2-.1-2-1.1V5.4Z"/></svg></span>
+                    </button>
+                    <button class="btn btn-secondary" id="pauseRestartBtn" type="button">Restart</button>
+                    <button class="btn btn-secondary" id="pauseHomeBtn" type="button">Home</button>
+                </div>
+                <p class="overlay-hint"><kbd>Esc</kbd> resume <span aria-hidden="true">·</span> <kbd>M</kbd> mute</p>
+            </div>
+        </div>
+
+        <!-- GAME OVER -->
+        <div class="overlay" id="gameoverOverlay" hidden>
+            <div class="overlay-card gameover-card" role="dialog" aria-modal="true" aria-labelledby="gameoverTitle">
+                <span class="hand-note" id="gameoverNote">flight log</span>
+                <div class="new-best" id="newBestBadge" hidden>
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.9 6.4.9-4.7 4.5 1.2 6.4-5.7-3-5.7 3 1.2-6.4L2.8 9.6l6.4-.9L12 2.8Z"/></svg>
+                    New Best!
+                </div>
+                <h2 id="gameoverTitle">Game Over</h2>
+                <div class="result-grid">
+                    <div class="result-box">
+                        <span>Your score</span>
+                        <strong id="finalScore">0</strong>
+                    </div>
+                    <div class="result-box result-box-best">
+                        <span>Best score</span>
+                        <strong id="finalBest">0</strong>
+                    </div>
+                </div>
+                <p class="result-note" id="resultNote">Every good bird has one more flight in them.</p>
+                <div class="overlay-actions">
+                    <button class="btn btn-primary" id="retryBtn" type="button">
+                        Retry
+                        <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.1M20 5v6h-6"/></svg></span>
+                    </button>
+                    <button class="btn btn-secondary" id="homeOverBtn" type="button">Home</button>
+                </div>
+                <p class="overlay-hint">Tap, click or press <kbd>Space</kbd> to flap again</p>
+            </div>
+        </div>
+    </div>
+
+    <p class="sr-only" id="liveRegion" aria-live="polite"></p>
+
+    <footer class="site-footer">
+        <div class="container footer-bar">
+            <p class="footer-sign">Made with curiosity by <a href="../index.html">Yogesh Yadav</a>.</p>
+            <p class="footer-meta">Wing Dash <span aria-hidden="true">·</span> original Canvas game <span aria-hidden="true">·</span> <a href="../index.html#play">back to portfolio</a></p>
+        </div>
+    </footer>
+
+    <script src="storage.js" defer></script>
+    <script src="audio.js" defer></script>
+    <script src="game.js" defer></script>
+</body>
+</html>

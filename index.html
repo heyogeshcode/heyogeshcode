@@ -31,9 +31,10 @@
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231847f2'/%3E%3Ctext x='32' y='48' font-family='Georgia,serif' font-size='48' font-style='italic' text-anchor='middle' fill='white'%3Ey%3C/text%3E%3C/svg%3E">
 
-    <!-- Typography (all self-hosted): Instrument Serif (display), Manrope (body & UI), JetBrains Mono (technical), Excalifont (handwritten notes) -->
-    <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- Typography (all hand-lettered): Caveat (display), Patrick Hand (body), Kalam (buttons), Architects Daughter (technical), Gochi Hand (badges) via Google Fonts; Excalifont (notes) self-hosted -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&amp;family=Caveat:wght@400..700&amp;family=Gochi+Hand&amp;family=Kalam:wght@400;700&amp;family=Patrick+Hand&amp;display=swap">
     <link rel="preload" href="assets/fonts/Excalifont-Regular.ttf" as="font" type="font/ttf" crossorigin>
 
     <!-- External Stylesheet -->
@@ -97,6 +98,7 @@
                     <a href="#about" class="nav-link">About</a>
                     <a href="#stack" class="nav-link">Toolkit</a>
                     <a href="#vibes" class="nav-link">Vibes</a>
+                    <a href="#play" class="nav-link">Play</a>
                     <span class="nav-divider" aria-hidden="true"></span>
                     <a href="https://github.com/heyogeshcode" target="_blank" rel="noopener noreferrer" class="nav-link nav-social" aria-label="GitHub profile (opens in a new tab)">
                         GitHub
@@ -544,6 +546,240 @@ Done. More time allocated for Linux, Python &amp; system experimentation.</div>
                                 <span class="vibe-note-cmd">$ whoami</span>
                                 <p>Professional problem creator.</p>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Play — Wing Dash -->
+        <section class="section section-play" id="play" aria-labelledby="play-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <div class="section-heading">
+                        <span class="hand-note">built for a study break
+                            <svg class="hand-squiggle" viewBox="0 0 118 12" fill="none" aria-hidden="true"><path d="M3 8.5c13-6 24-5 37-1s24 4 37-1 24-5 38 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                        </span>
+                        <h2 id="play-title">Wing Dash</h2>
+                    </div>
+                    <p class="section-lead">A tiny one-button game I drew, coded, and tuned between study sessions. One bird, a sky full of giant pencils, and a score worth chasing.</p>
+                </header>
+
+                <div class="play-card reveal">
+                    <span class="play-tape play-tape-left" aria-hidden="true"></span>
+                    <span class="play-tape play-tape-right" aria-hidden="true"></span>
+
+                    <div class="play-copy">
+                        <div class="play-badges" aria-hidden="true">
+                            <span class="play-badge">side project</span>
+                            <span class="play-badge play-badge-alt">one button</span>
+                        </div>
+
+                        <h3 class="play-headline">One bird. One button. A sky full of <span class="play-highlight">pencils.</span></h3>
+
+                        <p class="play-lede">Guide a very determined little bird through an obstacle course of oversized stationery. It is harder than it looks, and then it is very hard to stop playing.</p>
+
+                        <ul class="play-points">
+                            <li>Tap, click, or press Space to flap</li>
+                            <li>Dodge giant pencils, chase a new best</li>
+                            <li>Scores and sound prefs stay on your device</li>
+                        </ul>
+
+                        <div class="play-actions">
+                            <a class="btn btn-primary play-cta" href="wing-dash/index.html">
+                                <span>Play Wing Dash</span>
+                                <span class="btn-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                </span>
+                            </a>
+                            <span class="play-cta-note" aria-hidden="true">one more go?<svg viewBox="0 0 64 26" fill="none"><path d="M4 5c11 13 29 17 49 9m0 0-9-2m9 2-4 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        </div>
+
+                        <p class="play-footnote">Plain HTML, CSS, Canvas &amp; vanilla JavaScript. No build step, no sign-up — your best score lives in a cookie on this device.</p>
+                    </div>
+
+                    <div class="play-visual">
+                        <div class="play-frame">
+                            <svg class="play-art" viewBox="0 0 600 470" role="presentation" focusable="false" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="wdSky" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#f9fbff"/>
+                                        <stop offset=".58" stop-color="#e9f0ff"/>
+                                        <stop offset="1" stop-color="#dbe6ff"/>
+                                    </linearGradient>
+                                    <linearGradient id="wdCobalt" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0" stop-color="#4a75ff"/>
+                                        <stop offset=".5" stop-color="#1847f2"/>
+                                        <stop offset="1" stop-color="#0d2fb8"/>
+                                    </linearGradient>
+                                    <linearGradient id="wdCoral" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#ffa085"/>
+                                        <stop offset=".55" stop-color="#ff7557"/>
+                                        <stop offset="1" stop-color="#e85a3c"/>
+                                    </linearGradient>
+                                    <linearGradient id="wdButter" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#fff2ad"/>
+                                        <stop offset="1" stop-color="#ffd95c"/>
+                                    </linearGradient>
+                                    <linearGradient id="wdMint" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#c9f3e1"/>
+                                        <stop offset="1" stop-color="#98e5c3"/>
+                                    </linearGradient>
+                                    <linearGradient id="wdWood" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#fce6c0"/>
+                                        <stop offset="1" stop-color="#eac28b"/>
+                                    </linearGradient>
+                                    <linearGradient id="wdBirdBody" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#ffa48c"/>
+                                        <stop offset=".55" stop-color="#ff8063"/>
+                                        <stop offset="1" stop-color="#ee6043"/>
+                                    </linearGradient>
+                                    <linearGradient id="wdWing" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#5c84ff"/>
+                                        <stop offset="1" stop-color="#1847f2"/>
+                                    </linearGradient>
+                                    <pattern id="wdDots" width="22" height="22" patternUnits="userSpaceOnUse">
+                                        <circle cx="3" cy="3" r="1.5" fill="#b9c9f7"/>
+                                    </pattern>
+                                </defs>
+
+                                <rect width="600" height="470" fill="url(#wdSky)"/>
+                                <rect width="600" height="470" fill="url(#wdDots)" opacity=".55"/>
+
+                                <!-- sun -->
+                                <g stroke="#e7a92c" stroke-width="5" stroke-linecap="round">
+                                    <path d="M496 34V21M496 142v13M442 88h-13M550 88h13M458 50l-9-9M534 50l9-9M458 126l-9 9M534 126l9 9"/>
+                                </g>
+                                <circle cx="496" cy="88" r="40" fill="url(#wdButter)" stroke="#0b0c10" stroke-width="4.5"/>
+                                <path d="M480 74q7-13 22-15" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/>
+
+                                <!-- paper clouds -->
+                                <g transform="translate(78 88)">
+                                    <path d="M-58 22C-78 22-82-4-58-8C-56-32-22-38-8-18C6-44 46-38 46-8C72-12 80 20 54 22Z" fill="#ffffff" stroke="#0b0c10" stroke-width="4" stroke-linejoin="round"/>
+                                    <path d="M-34 10C-18 2 2 2 18 10" fill="none" stroke="#b9c9f7" stroke-width="3.5" stroke-linecap="round"/>
+                                </g>
+                                <g transform="translate(366 68) scale(.66)" opacity=".95">
+                                    <path d="M-58 22C-78 22-82-4-58-8C-56-32-22-38-8-18C6-44 46-38 46-8C72-12 80 20 54 22Z" fill="#ffffff" stroke="#0b0c10" stroke-width="4.5" stroke-linejoin="round"/>
+                                    <path d="M-34 10C-18 2 2 2 18 10" fill="none" stroke="#b9c9f7" stroke-width="4" stroke-linecap="round"/>
+                                </g>
+                                <g transform="translate(562 206) scale(.5)" opacity=".9">
+                                    <path d="M-58 22C-78 22-82-4-58-8C-56-32-22-38-8-18C6-44 46-38 46-8C72-12 80 20 54 22Z" fill="#ffffff" stroke="#0b0c10" stroke-width="5" stroke-linejoin="round"/>
+                                </g>
+
+                                <!-- rolling hills -->
+                                <path d="M0 356C72 318 158 306 236 334C304 302 392 296 466 326C520 306 566 314 600 330V470H0Z" fill="#c9d9ff" stroke="#0b0c10" stroke-width="4" stroke-linejoin="round"/>
+                                <path d="M0 396C86 356 170 356 252 386C330 354 420 352 508 382C544 370 578 374 600 380V470H0Z" fill="url(#wdMint)" stroke="#0b0c10" stroke-width="4" stroke-linejoin="round"/>
+
+                                <!-- dotted flight trail & sparkles -->
+                                <path d="M38 306C110 222 190 302 276 244" fill="none" stroke="#1847f2" stroke-opacity=".32" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1 14"/>
+                                <path d="M456 128q1-8 9-10q-8-2-9-10q-1 8-9 10q8 2 9 10Z" fill="#ffe27a" stroke="#0b0c10" stroke-width="2.4" stroke-linejoin="round"/>
+                                <path d="M118 198q1-8 9-10q-8-2-9-10q-1 8-9 10q8 2 9 10Z" fill="#ffffff" stroke="#0b0c10" stroke-width="2.4" stroke-linejoin="round"/>
+                                <path d="M368 302q.8-6 7-8q-6-2-7-8q-.8 6-7 8q6 2 7 8Z" fill="#ffe27a" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/>
+
+                                <!-- ground -->
+                                <ellipse cx="456" cy="458" rx="48" ry="8" fill="#0b0c10" fill-opacity=".12"/>
+                                <path d="M0 409C150 400 300 404 450 408C520 410 566 408 600 406V470H0Z" fill="#fffaf0" stroke="#0b0c10" stroke-width="4" stroke-linejoin="round"/>
+                                <g stroke="#aab3c7" stroke-width="2.5" stroke-linecap="round">
+                                    <path d="M24 415v8M52 414v8M80 413v12M108 414v8M136 414v8M164 413v12M192 414v8M220 414v8M248 413v12M276 414v8M304 414v8M332 414v12M360 415v8M388 415v8M416 414v12M444 415v8M472 415v8M500 414v12M528 414v8M556 414v8M584 413v12"/>
+                                </g>
+
+                                <!-- little flowers -->
+                                <g transform="translate(76 430)">
+                                    <path d="M0 24Q-4 12 0 2" fill="none" stroke="#2f9d72" stroke-width="3.5" stroke-linecap="round"/>
+                                    <g fill="#ff7557" stroke="#0b0c10" stroke-width="2.2">
+                                        <circle cx="0" cy="-7" r="6"/><circle cx="7" cy="-1" r="6"/><circle cx="4" cy="7" r="6"/><circle cx="-4" cy="7" r="6"/><circle cx="-7" cy="-1" r="6"/>
+                                    </g>
+                                    <circle cx="0" cy="1" r="4.5" fill="#ffe27a" stroke="#0b0c10" stroke-width="2.2"/>
+                                </g>
+                                <g transform="translate(538 426) scale(.82)">
+                                    <path d="M0 24Q-4 12 0 2" fill="none" stroke="#2f9d72" stroke-width="3.5" stroke-linecap="round"/>
+                                    <g fill="#ffe27a" stroke="#0b0c10" stroke-width="2.4">
+                                        <circle cx="0" cy="-7" r="6"/><circle cx="7" cy="-1" r="6"/><circle cx="4" cy="7" r="6"/><circle cx="-4" cy="7" r="6"/><circle cx="-7" cy="-1" r="6"/>
+                                    </g>
+                                    <circle cx="0" cy="1" r="4.5" fill="#ff7557" stroke="#0b0c10" stroke-width="2.4"/>
+                                </g>
+
+                                <!-- hanging cobalt pencil -->
+                                <g>
+                                    <rect x="178" y="8" width="52" height="24" rx="9" fill="url(#wdCoral)" stroke="#0b0c10" stroke-width="4"/>
+                                    <path d="M190 15q10-3 20 0" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+                                    <rect x="172" y="31" width="64" height="19" fill="url(#wdButter)" stroke="#0b0c10" stroke-width="4"/>
+                                    <path d="M187 34v13M204 34v13M221 34v13" stroke="#0b0c10" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+                                    <rect x="172" y="49" width="64" height="96" fill="url(#wdCobalt)" stroke="#0b0c10" stroke-width="4"/>
+                                    <path d="M187 58v74" stroke="#ffffff" stroke-opacity=".38" stroke-width="6" stroke-linecap="round"/>
+                                    <path d="M224 58v76" stroke="#07165a" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+                                    <path d="M168 145L240 145L204 204Z" fill="url(#wdWood)" stroke="#0b0c10" stroke-width="4" stroke-linejoin="round"/>
+                                    <path d="M204 145L240 145L204 204Z" fill="#b98753" fill-opacity=".28"/>
+                                    <path d="M192 178L216 178L204 204Z" fill="#30343d" stroke="#0b0c10" stroke-width="3.2" stroke-linejoin="round"/>
+                                    <path d="M198 178h5l-5 12Z" fill="#ffffff" fill-opacity=".25"/>
+                                    <path d="M172 145Q180 152 188 146Q196 153 204 147Q212 153 220 146Q228 152 236 145" fill="none" stroke="#0b0c10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </g>
+
+                                <!-- standing coral pencil -->
+                                <g>
+                                    <path d="M456 220L420 276L492 276Z" fill="url(#wdWood)" stroke="#0b0c10" stroke-width="4" stroke-linejoin="round"/>
+                                    <path d="M456 220L492 276H456Z" fill="#b98753" fill-opacity=".28"/>
+                                    <path d="M444 250L468 250L456 220Z" fill="#30343d" stroke="#0b0c10" stroke-width="3.2" stroke-linejoin="round"/>
+                                    <path d="M449 237L452 249h-3Z" fill="#ffffff" fill-opacity=".25"/>
+                                    <rect x="420" y="276" width="72" height="144" fill="url(#wdCoral)" stroke="#0b0c10" stroke-width="4"/>
+                                    <path d="M436 286v122" stroke="#ffffff" stroke-opacity=".4" stroke-width="6" stroke-linecap="round"/>
+                                    <path d="M476 286v122" stroke="#9b2f18" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/>
+                                    <path d="M420 276Q429 283 438 277Q447 284 456 278Q465 284 474 277Q483 283 492 276" fill="none" stroke="#0b0c10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="418" y="420" width="76" height="19" fill="url(#wdButter)" stroke="#0b0c10" stroke-width="4"/>
+                                    <path d="M436 423v13M456 423v13M476 423v13" stroke="#0b0c10" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M426 439H486V450Q486 461 474 461H438Q426 461 426 450Z" fill="url(#wdCoral)" stroke="#0b0c10" stroke-width="4" stroke-linejoin="round"/>
+                                    <path d="M438 447q12-3 24 0" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+                                </g>
+
+                                <!-- the determined little bird -->
+                                <g transform="translate(324 234) rotate(-9) scale(1.32)">
+                                    <g transform="translate(-20 4)">
+                                        <g transform="rotate(156) scale(.84)">
+                                            <path d="M0 0C7-10 25-10 35 0C25 8.5 8 7 0 0Z" fill="#1847f2" stroke="#0b0c10" stroke-width="3.4" stroke-linejoin="round"/>
+                                            <path d="M4 0Q17-2 29 0" fill="none" stroke="#0b0c10" stroke-opacity=".3" stroke-width="1.9" stroke-linecap="round"/>
+                                        </g>
+                                        <g transform="rotate(202) scale(.76)">
+                                            <path d="M0 0C7-10 25-10 35 0C25 8.5 8 7 0 0Z" fill="#ffe27a" stroke="#0b0c10" stroke-width="3.6" stroke-linejoin="round"/>
+                                            <path d="M4 0Q17-2 29 0" fill="none" stroke="#0b0c10" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+                                        </g>
+                                        <g transform="rotate(178)">
+                                            <path d="M0 0C7-10 25-10 35 0C25 8.5 8 7 0 0Z" fill="#ff7557" stroke="#0b0c10" stroke-width="3.4" stroke-linejoin="round"/>
+                                            <path d="M4 0Q17-2 29 0" fill="none" stroke="#0b0c10" stroke-opacity=".3" stroke-width="1.9" stroke-linecap="round"/>
+                                        </g>
+                                    </g>
+                                    <g transform="translate(0 -21) rotate(-122) scale(.62)">
+                                        <path d="M0 0C7-10 25-10 35 0C25 8.5 8 7 0 0Z" fill="#ffe27a" stroke="#0b0c10" stroke-width="4.2" stroke-linejoin="round"/>
+                                    </g>
+                                    <g transform="translate(5 -22) rotate(-87) scale(.68)">
+                                        <path d="M0 0C7-10 25-10 35 0C25 8.5 8 7 0 0Z" fill="#ff7557" stroke="#0b0c10" stroke-width="4" stroke-linejoin="round"/>
+                                    </g>
+                                    <ellipse cx="0" cy="0" rx="28.5" ry="25.5" fill="url(#wdBirdBody)" stroke="#0b0c10" stroke-width="3.6"/>
+                                    <g transform="translate(6 9) rotate(-7)">
+                                        <ellipse rx="18" ry="13" fill="#fff1c7" stroke="#0b0c10" stroke-opacity=".22" stroke-width="1.8"/>
+                                        <path d="M-9 0q4 5 8 0M0 4q4 5 8 0" fill="none" stroke="#d59b58" stroke-opacity=".65" stroke-width="1.7" stroke-linecap="round"/>
+                                    </g>
+                                    <ellipse cx="8" cy="6.5" rx="5.6" ry="3.8" fill="#d94a2f" fill-opacity=".3"/>
+                                    <g transform="translate(-5 3) rotate(-38)">
+                                        <path d="M6 0C-4-13-22-21-46-9C-43-4-39 0-33 2C-36 5-34 7-28 9C-19 13-6 12 6 6Z" fill="url(#wdWing)" stroke="#0b0c10" stroke-width="3" stroke-linejoin="round"/>
+                                        <path d="M-6-2Q-20-8-36-7M-5 3Q-18 1-31 2M-1 6Q-11 8-23 9" fill="none" stroke="#ffffff" stroke-opacity=".44" stroke-width="1.9" stroke-linecap="round"/>
+                                    </g>
+                                    <ellipse cx="12.5" cy="-7.5" rx="8.3" ry="9.4" fill="#ffffff" stroke="#0b0c10" stroke-width="2.8"/>
+                                    <circle cx="15" cy="-7.2" r="4.1" fill="#0b0c10"/>
+                                    <circle cx="16.5" cy="-8.8" r="1.45" fill="#ffffff"/>
+                                    <path d="M4.2-17.8Q10.5-20.6 17-18.2" fill="none" stroke="#0b0c10" stroke-width="2.4" stroke-linecap="round"/>
+                                    <path d="M21-3.6Q32-4.6 42-.8Q34 4.2 22 4.2Z" fill="#ffe27a" stroke="#0b0c10" stroke-width="2.6" stroke-linejoin="round"/>
+                                    <path d="M22 4.2Q31 3.9 36.4 2.8Q32 9.2 22.5 8.4Z" fill="#ffc24d" stroke="#0b0c10" stroke-width="2.4" stroke-linejoin="round"/>
+                                </g>
+
+                                <!-- speed ticks & flap puffs -->
+                                <path d="M242 206h-24M252 288h-34M230 246h-18" fill="none" stroke="#1847f2" stroke-opacity=".26" stroke-width="4.5" stroke-linecap="round"/>
+                                <g fill="#ffffff" stroke="#0b0c10" stroke-opacity=".5" stroke-width="2.2">
+                                    <circle cx="278" cy="292" r="5"/><circle cx="262" cy="302" r="3.8"/><circle cx="292" cy="306" r="4.4"/>
+                                </g>
+                            </svg>
+
+                            <span class="play-sticker play-sticker-score" aria-hidden="true">+1</span>
+                            <span class="play-sticker play-sticker-note" aria-hidden="true">just one more go&hellip;</span>
                         </div>
                     </div>
                 </div>

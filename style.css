@@ -1,43 +1,13 @@
 /* ==========================================================================
    YOGESH YADAV (heyogeshcode) — PERSONAL PORTFOLIO
    Light-only editorial system: white paper, ink type, cobalt accents.
-   Display: Instrument Serif · UI: Manrope · Technical: JetBrains Mono
-   Handwritten accent: Excalifont (self-hosted)
+   Display: Caveat · Body: Patrick Hand · Buttons: Kalam
+   Technical: Architects Daughter · Badges: Gochi Hand · Accent: Excalifont
    ========================================================================== */
 
-/* Self-hosted typefaces — no third-party font requests at runtime. */
-@font-face {
-    font-family: "Instrument Serif";
-    src: url("assets/fonts/instrument-serif-latin.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Instrument Serif";
-    src: url("assets/fonts/instrument-serif-italic-latin.woff2") format("woff2");
-    font-weight: 400;
-    font-style: italic;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Manrope";
-    src: url("assets/fonts/manrope-latin.woff2") format("woff2");
-    font-weight: 400 800;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "JetBrains Mono";
-    src: url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
-    font-weight: 400 700;
-    font-style: normal;
-    font-display: swap;
-}
-
+/* The original uploaded hand stays untouched and self-hosted. Caveat, Patrick
+   Hand, Kalam, Gochi Hand and Architects Daughter (all OFL) load from Google
+   Fonts via the <link> in index.html. */
 @font-face {
     font-family: "Excalifont";
     src: url("assets/fonts/Excalifont-Regular.ttf") format("truetype");
@@ -69,11 +39,13 @@
     --coral: #ff7557;
     --mint: #7ddcae;
 
-    /* Type */
-    --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
-    --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
-    --font-hand: "Excalifont", "Segoe Print", "Comic Sans MS", cursive;
+    /* Type — every family is hand-lettered, led by the original Excalifont. */
+    --font-display: "Caveat", "Excalifont", "Segoe Print", cursive;
+    --font-sans: "Patrick Hand", "Kalam", "Segoe Print", cursive;
+    --font-mono: "Architects Daughter", "Kalam", "Segoe Print", cursive;
+    --font-round: "Kalam", "Patrick Hand", "Segoe Print", cursive;
+    --font-stamp: "Gochi Hand", "Excalifont", "Segoe Print", cursive;
+    --font-hand: "Excalifont", "Gochi Hand", "Segoe Print", cursive;
 
     /* Layout */
     --container: 1240px;
@@ -1997,6 +1969,489 @@ a, button {
     font-size: 1.35rem;
     line-height: 1.22;
     letter-spacing: -0.005em;
+}
+
+/* ==========================================================================
+   PLAY — WING DASH
+   ========================================================================== */
+
+.section-play {
+    overflow: hidden;
+    padding-top: clamp(84px, 9vw, 124px);
+    padding-bottom: clamp(96px, 10vw, 140px);
+}
+
+.section-play::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(58% 56% at 88% 10%, rgba(219, 228, 255, 0.92), transparent 70%),
+        radial-gradient(46% 48% at 4% 94%, rgba(255, 226, 122, 0.26), transparent 72%),
+        linear-gradient(180deg, #ffffff 0%, #f7f9ff 38%, #f3f6ff 72%, #ffffff 100%);
+    pointer-events: none;
+}
+
+.section-play .container {
+    position: relative;
+    z-index: 1;
+}
+
+.play-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    border: 1.5px solid var(--ink);
+    border-radius: 34px;
+    background: var(--white);
+    box-shadow: 11px 13px 0 var(--cobalt);
+}
+
+.play-tape {
+    position: absolute;
+    top: -14px;
+    z-index: 5;
+    width: 98px;
+    height: 27px;
+    border: 1px solid rgba(11, 12, 16, 0.1);
+    box-shadow: 0 2px 5px rgba(11, 12, 16, 0.12);
+    clip-path: polygon(2% 8%, 98% 0, 100% 88%, 3% 100%, 0 54%);
+    pointer-events: none;
+}
+
+.play-tape-left {
+    left: 54px;
+    background: rgba(255, 226, 122, 0.88);
+    transform: rotate(-3.6deg);
+}
+
+.play-tape-right {
+    right: 58px;
+    background: rgba(219, 228, 255, 0.92);
+    transform: rotate(2.8deg);
+}
+
+.play-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(34px, 4.4vw, 62px) clamp(28px, 4vw, 58px) clamp(34px, 4vw, 54px);
+}
+
+.play-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.play-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 13px 7px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: var(--butter);
+    color: var(--ink);
+    font-family: var(--font-stamp);
+    font-size: 1.06rem;
+    line-height: 1;
+    transform: rotate(-2.2deg);
+    box-shadow: 2px 3px 0 rgba(11, 12, 16, 0.14);
+}
+
+.play-badge-alt {
+    background: var(--sky-strong);
+    transform: rotate(1.8deg);
+}
+
+.play-headline {
+    max-width: 15ch;
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(2.85rem, 4.15vw, 4.05rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.022em;
+}
+
+.play-highlight {
+    padding: 0 0.06em;
+    background-image: linear-gradient(180deg, transparent 58%, var(--butter) 58%, var(--butter) 94%, transparent 94%);
+}
+
+.play-lede {
+    max-width: 46ch;
+    margin-top: 20px;
+    color: var(--ink-soft);
+    font-size: clamp(1.03rem, 1.25vw, 1.14rem);
+    line-height: 1.66;
+}
+
+.play-points {
+    display: grid;
+    gap: 9px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.play-points li {
+    position: relative;
+    padding-left: 33px;
+    color: var(--ink-soft);
+    font-size: 1.04rem;
+    line-height: 1.45;
+}
+
+.play-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 21px;
+    height: 21px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--butter);
+}
+
+.play-points li:nth-child(2)::before {
+    background: var(--mint);
+}
+
+.play-points li:nth-child(3)::before {
+    background: var(--sky-strong);
+}
+
+.play-points li::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 6px;
+    width: 7px;
+    height: 4px;
+    border-left: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    transform: rotate(-45deg);
+}
+
+.play-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+    margin-top: 30px;
+}
+
+.play-cta {
+    height: 58px;
+    padding: 0 11px 0 27px;
+    gap: 12px;
+    background: var(--cobalt);
+    font-family: var(--font-round);
+    font-size: 1.06rem;
+    box-shadow: 5px 6px 0 var(--ink);
+}
+
+.play-cta .btn-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--butter);
+    color: var(--ink);
+}
+
+.play-cta .btn-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.play-cta:hover {
+    background: var(--cobalt-deep);
+    box-shadow: 7px 9px 0 var(--ink);
+}
+
+.play-cta:hover .btn-icon {
+    background: var(--butter);
+    color: var(--ink);
+    transform: translateX(3px);
+}
+
+.play-cta:active {
+    transform: translate(3px, 4px);
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+.play-cta-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--cobalt);
+    font-family: var(--font-hand);
+    font-size: 1.32rem;
+    line-height: 1;
+    white-space: nowrap;
+    transform: rotate(-3deg);
+}
+
+.play-cta-note svg {
+    width: 44px;
+    height: 20px;
+    margin-top: 8px;
+}
+
+.play-footnote {
+    max-width: 47ch;
+    margin-top: 22px;
+    color: var(--muted);
+    font-family: var(--font-round);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.play-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(30px, 3.6vw, 48px) clamp(24px, 3.2vw, 44px);
+    border-left: 1.5px dashed var(--line-strong);
+    border-radius: 0 32px 32px 0;
+    background-color: #f7f9ff;
+    background-image: radial-gradient(rgba(24, 71, 242, 0.15) 1.2px, transparent 1.3px);
+    background-size: 20px 20px;
+}
+
+.play-frame {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    border: 2px solid var(--ink);
+    border-radius: 26px;
+    background: var(--sky);
+    box-shadow: 7px 8px 0 var(--ink);
+    transform: rotate(1.1deg);
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+
+.play-card:hover .play-frame {
+    transform: rotate(0.3deg) translateY(-3px);
+    box-shadow: 9px 11px 0 var(--ink);
+}
+
+.play-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+}
+
+.play-sticker {
+    position: absolute;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--ink);
+    line-height: 1;
+    pointer-events: none;
+}
+
+.play-sticker-score {
+    top: 16px;
+    right: -18px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: var(--butter);
+    color: var(--ink);
+    font-family: var(--font-round);
+    font-size: 1.62rem;
+    font-weight: 700;
+    box-shadow: 3px 4px 0 var(--ink);
+    transform: rotate(8deg);
+}
+
+.play-sticker-note {
+    left: -20px;
+    bottom: 20px;
+    padding: 10px 16px 12px;
+    border-radius: 12px 12px 12px 4px;
+    background: var(--butter-soft);
+    color: var(--ink);
+    font-family: var(--font-hand);
+    font-size: 1.2rem;
+    white-space: nowrap;
+    box-shadow: 3px 4px 0 var(--ink);
+    transform: rotate(-3.5deg);
+}
+
+@media (max-width: 980px) {
+    .play-card {
+        grid-template-columns: 1fr;
+        box-shadow: 8px 9px 0 var(--cobalt);
+    }
+
+    .play-copy {
+        padding: clamp(32px, 6vw, 48px) clamp(24px, 5vw, 44px) clamp(28px, 4vw, 38px);
+    }
+
+    .play-headline {
+        max-width: 18ch;
+        font-size: clamp(2.9rem, 7vw, 3.9rem);
+    }
+
+    .play-visual {
+        padding: clamp(34px, 5vw, 46px) clamp(24px, 5vw, 46px) clamp(38px, 5vw, 50px);
+        border-top: 1.5px dashed var(--line-strong);
+        border-left: 0;
+        border-radius: 0 0 32px 32px;
+    }
+}
+
+@media (max-width: 640px) {
+    .section-play {
+        padding-top: 70px;
+        padding-bottom: 84px;
+    }
+
+    .play-card {
+        border-radius: 26px;
+        box-shadow: 6px 7px 0 var(--cobalt);
+    }
+
+    .play-tape {
+        top: -11px;
+        width: 72px;
+        height: 22px;
+    }
+
+    .play-tape-left {
+        left: 26px;
+    }
+
+    .play-tape-right {
+        right: 28px;
+    }
+
+    .play-copy {
+        padding: 30px 22px 28px;
+    }
+
+    .play-badges {
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .play-badge {
+        padding: 5px 11px 6px;
+        font-size: 0.98rem;
+    }
+
+    .play-headline {
+        max-width: none;
+        font-size: clamp(2.45rem, 12vw, 3.15rem);
+    }
+
+    .play-lede {
+        margin-top: 16px;
+        font-size: 1rem;
+        line-height: 1.62;
+    }
+
+    .play-points {
+        gap: 8px;
+        margin-top: 20px;
+    }
+
+    .play-points li {
+        padding-left: 30px;
+        font-size: 0.97rem;
+    }
+
+    .play-points li::before {
+        width: 20px;
+        height: 20px;
+    }
+
+    .play-points li::after {
+        left: 7px;
+        top: 6px;
+    }
+
+    .play-actions {
+        gap: 12px 14px;
+        margin-top: 26px;
+    }
+
+    .play-cta {
+        height: 54px;
+        padding: 0 9px 0 22px;
+        font-size: 0.98rem;
+    }
+
+    .play-cta .btn-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .play-cta-note {
+        font-size: 1.18rem;
+    }
+
+    .play-cta-note svg {
+        width: 34px;
+        height: 16px;
+    }
+
+    .play-footnote {
+        margin-top: 18px;
+        font-size: 0.88rem;
+    }
+
+    .play-visual {
+        padding: 28px 20px 36px;
+        border-radius: 0 0 24px 24px;
+    }
+
+    .play-frame {
+        border-radius: 20px;
+        box-shadow: 5px 6px 0 var(--ink);
+    }
+
+    .play-art {
+        border-radius: 18px;
+    }
+
+    .play-sticker-score {
+        top: 8px;
+        right: -7px;
+        width: 48px;
+        height: 48px;
+        font-size: 1.28rem;
+    }
+
+    .play-sticker-note {
+        left: -8px;
+        bottom: 14px;
+        padding: 8px 12px 9px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .play-cta-note {
+        display: none;
+    }
+
+    .play-sticker-note {
+        font-size: 0.92rem;
+    }
 }
 
 /* ==========================================================================
