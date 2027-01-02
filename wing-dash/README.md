@@ -36,9 +36,12 @@ if the tab is hidden or you navigate away mid-run.
 
 ## What is inside
 
-- **Procedural art** — a layered-feather coral bird with flapping wings, blinks
-  and tilt; colored-pencil obstacles with sharpened tips, erasers and ferrules;
-  a sketchbook sky with sun rays, clouds, hills, flowers and a ruler-tick ground.
+- **Procedural art** — a layered-feather coral bird with flapping wings, blinks,
+  tilt and glossy highlights; eight colored-pencil designs with distinct barrel
+  patterns (stripes, dots, zigzags, stars, chevrons, waves), erasers or pocket
+  clips, sharpened wood and shaded metal ferrules; mirrored floor reflections
+  for the pencils and bird; a sketchbook sky with rainbow, sun rays, clouds,
+  hills, flowers and a ruler-tick ground.
 - **Fair physics** — fixed 120 Hz simulation with delta time, gravity, a flap
   impulse and a terminal fall speed. The same tuning applies at 60 Hz, 120 Hz
   or 144 Hz displays.

@@ -40,13 +40,51 @@
         silverDark: '#96a1b9'
     };
 
+    /* Eight distinct giant pencils: four barrel patterns, three end styles
+       (eraser, coloured eraser, cap + clip), each with its own imprint. */
     var PENCIL_SCHEMES = [
-        { main: '#1847f2', light: '#5a7cff', dark: '#0d2fb8', lead: '#0a175c' },
-        { main: '#ff7557', light: '#ffa18a', dark: '#d94a2f', lead: '#6f2415' },
-        { main: '#7ddcae', light: '#b4f0d4', dark: '#2e9d74', lead: '#124d38' },
-        { main: '#ffe27a', light: '#fff0ad', dark: '#d9ae2e', lead: '#6c520c' }
+        {
+            name: 'Cobalt', mark: 'HB', pattern: 'stripes', end: 'eraser',
+            main: '#1847f2', light: '#7a97ff', dark: '#0d2fb8', lead: '#071650',
+            eraser: ['#ffc1d0', '#ff9bb5', '#e77b95'], markColor: '#ffffff'
+        },
+        {
+            name: 'Coral', mark: '2B', pattern: 'dots', end: 'mint',
+            main: '#ff7557', light: '#ffb09c', dark: '#d94a2f', lead: '#6f2415',
+            eraser: ['#c9f6e3', '#98e5c3', '#65c9a0'], markColor: '#ffffff'
+        },
+        {
+            name: 'Mint', mark: 'WING', pattern: 'zigzag', end: 'eraser',
+            main: '#62d3a4', light: '#b8f4da', dark: '#2e9d74', lead: '#0f4733',
+            eraser: ['#ffc1d0', '#ff9bb5', '#e77b95'], markColor: '#0f4733'
+        },
+        {
+            name: 'Butter', mark: 'No.2', pattern: 'stars', end: 'eraser',
+            main: '#ffd95c', light: '#fff2ad', dark: '#d9a51e', lead: '#5c4708',
+            eraser: ['#ffc1d0', '#ff9bb5', '#e77b95'], markColor: '#5c4708'
+        },
+        {
+            name: 'Pink', mark: 'ART', pattern: 'chevron', end: 'cap',
+            main: '#ff83a8', light: '#ffbdd1', dark: '#d9537d', lead: '#6d1f39',
+            eraser: ['#ffc1d0', '#ff9bb5', '#e77b95'], markColor: '#6d1f39'
+        },
+        {
+            name: 'Violet', mark: '6B', pattern: 'waves', end: 'mint',
+            main: '#8a63ff', light: '#bca6ff', dark: '#5b37cf', lead: '#28155f',
+            eraser: ['#c9f6e3', '#98e5c3', '#65c9a0'], markColor: '#ffffff'
+        },
+        {
+            name: 'Teal', mark: 'SKY', pattern: 'stripes', end: 'cap',
+            main: '#25b8c9', light: '#8ae6ef', dark: '#0f7f90', lead: '#053942',
+            eraser: ['#c9f6e3', '#98e5c3', '#65c9a0'], markColor: '#ffffff'
+        },
+        {
+            name: 'Tangerine', mark: '4B', pattern: 'dots', end: 'butter',
+            main: '#ff9b3d', light: '#ffc98c', dark: '#d96f14', lead: '#5e2d07',
+            eraser: ['#fff1b8', '#ffe27a', '#e3bd45'], markColor: '#5e2d07'
+        }
     ];
-    var PENCIL_ORDER = [0, 1, 2, 0, 3, 1, 2, 0];
+    var PENCIL_ORDER = [0, 1, 2, 3, 4, 5, 6, 7, 1, 4, 0, 5, 2, 7, 3, 6];
 
     /* ---------------------------------------------------------------------- */
     /* World constants (world height is always 720; width follows viewport)   */
@@ -97,6 +135,11 @@
     function hash(n) {
         var x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
         return x - Math.floor(x);
+    }
+
+    function rgba(hex, alpha) {
+        var n = parseInt(hex.slice(1), 16);
+        return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + alpha + ')';
     }
 
     function easeOutCubic(t) {
@@ -380,6 +423,58 @@
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, W, H);
 
+        // Soft pastel rainbow tucked behind the hills (cached with the sky)
+        var rbX = W * 0.25;
+        var rbY = gy + 24 * u;
+        var rbR = Math.min(gy * 0.68, W * 0.26);
+        if (rbR > 90 * u) {
+            var rbColors = ['#ff9bb5', '#ffb37a', '#ffe27a', '#98e5c3', '#8fb0ff'];
+            ctx.lineCap = 'butt';
+            for (var rb = 0; rb < rbColors.length; rb += 1) {
+                ctx.beginPath();
+                ctx.arc(rbX, rbY, rbR - rb * 9 * u, Math.PI * 1.02, Math.PI * 1.98);
+                ctx.strokeStyle = rgba(rbColors[rb], 0.15);
+                ctx.lineWidth = 8 * u;
+                ctx.stroke();
+            }
+        }
+
+        // Distant little flyers sketched into the paper sky
+        ctx.strokeStyle = 'rgba(24, 71, 242, 0.16)';
+        ctx.lineWidth = 2 * u;
+        ctx.lineCap = 'round';
+        var distantBirds = [
+            [0.40, 0.22, 7], [0.45, 0.17, 5], [0.37, 0.30, 4]
+        ];
+        distantBirds.forEach(function (b) {
+            var bx = W * b[0];
+            var by = gy * b[1];
+            var bs = b[2] * u;
+            ctx.beginPath();
+            ctx.moveTo(bx - bs, by + bs * 0.35);
+            ctx.quadraticCurveTo(bx - bs * 0.45, by - bs * 0.3, bx, by);
+            ctx.quadraticCurveTo(bx + bs * 0.45, by - bs * 0.3, bx + bs, by + bs * 0.35);
+            ctx.stroke();
+        });
+
+        // Warm sunbeams wash across the paper
+        var beam = ctx.createLinearGradient(sunX, sunY, sunX - W * 0.34, gy);
+        beam.addColorStop(0, 'rgba(255, 244, 200, 0.28)');
+        beam.addColorStop(1, 'rgba(255, 244, 200, 0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(sunX - sunR * 0.5, sunY - sunR * 0.35);
+        ctx.lineTo(sunX - W * 0.62, gy);
+        ctx.lineTo(sunX - W * 0.2, gy);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(sunX + sunR * 0.35, sunY - sunR * 0.55);
+        ctx.lineTo(sunX + W * 0.18, gy);
+        ctx.lineTo(sunX + W * 0.46, gy);
+        ctx.closePath();
+        ctx.fill();
+
         ctx.save();
         ctx.translate(sunX, sunY);
         var glow = ctx.createRadialGradient(0, 0, sunR * 0.4, 0, 0, sunR * 2.5);
@@ -539,6 +634,10 @@
         });
         ctx.restore();
 
+        // Polished-paper lip along the top of the sketchbook floor
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.fillRect(0, gy + 3.4 * u, W, 1.6 * u);
+
         // Ruler ticks that scroll with the ground
         var tickGap = 34 * u;
         var tickOffset = mod(scroll, tickGap);
@@ -578,7 +677,7 @@
             var mx = mod(base + 80 * u - scroll, W + 240 * u) - 120 * u;
             var my = gy + (48 + (m % 3) * 8) * u;
             if (mx < -30 * u || mx > W + 30 * u) continue;
-            var kind = m % 4;
+            var kind = m % 5;
             if (kind === 0) {
                 drawFlower(ctx, mx, my, 5.5 * u, [COLORS.coral, COLORS.butter, COLORS.cobalt, COLORS.mint][(m / 4 | 0) % 4]);
                 ctx.beginPath();
@@ -606,7 +705,7 @@
                 ctx.strokeStyle = 'rgba(11, 12, 16, 0.28)';
                 ctx.lineWidth = 1.5 * u;
                 ctx.stroke();
-            } else {
+            } else if (kind === 3) {
                 ctx.strokeStyle = 'rgba(24, 71, 242, 0.35)';
                 ctx.lineWidth = 2 * u;
                 ctx.lineCap = 'round';
@@ -615,6 +714,24 @@
                 ctx.quadraticCurveTo(mx, my + 5 * u, mx + 7 * u, my + 12 * u);
                 ctx.moveTo(mx, my + 8 * u);
                 ctx.lineTo(mx, my - 1 * u);
+                ctx.stroke();
+            } else {
+                // Curled pencil shaving
+                var shavingColor = [COLORS.coral, COLORS.butter, COLORS.cobalt, COLORS.mint][((m / 5) | 0) % 4];
+                ctx.strokeStyle = shavingColor;
+                ctx.lineWidth = 2.4 * u;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(mx - 8 * u, my + 4 * u);
+                ctx.quadraticCurveTo(mx - 2 * u, my - 2 * u, mx + 4 * u, my + 3 * u);
+                ctx.quadraticCurveTo(mx + 9 * u, my + 7 * u, mx + 2 * u, my + 10 * u);
+                ctx.quadraticCurveTo(mx - 4 * u, my + 12 * u, mx - 5 * u, my + 6 * u);
+                ctx.stroke();
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+                ctx.lineWidth = 1 * u;
+                ctx.beginPath();
+                ctx.moveTo(mx - 5 * u, my + 4 * u);
+                ctx.quadraticCurveTo(mx, my, mx + 4 * u, my + 4 * u);
                 ctx.stroke();
             }
         }
@@ -638,9 +755,11 @@
                 x: gateX,
                 effectiveCenter: center,
                 gapSize: gap,
-                scheme: 0,
-                shine: time
+                schemeTop: 0,
+                schemeBottom: 4,
+                shine: time + 2
             };
+            drawGateReflection(ctx, fakeGate, gy, u, W, H);
             ctx.save();
             ctx.globalAlpha = 0.9;
             drawPencilGate(ctx, fakeGate, gy, u, time);
@@ -698,27 +817,156 @@
     /* Giant pencil gates                                                     */
     /* ---------------------------------------------------------------------- */
 
-    function drawPencilBody(ctx, gx, topY, bottomY, scheme, u) {
+    function drawPencilPattern(ctx, gx, topY, bottomY, scheme, hw, u) {
+        var height = bottomY - topY;
+        if (height < 12 * u) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(gx - hw + 1.5 * u, topY, hw * 2 - 3 * u, height);
+        ctx.clip();
+
+        var pattern = scheme.pattern;
+        var y, x, step, startY;
+        if (pattern === 'stripes') {
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.19)';
+            ctx.lineWidth = 6 * u;
+            ctx.lineCap = 'butt';
+            step = 26 * u;
+            startY = Math.floor(topY / step) * step - step * 2;
+            for (y = startY; y < bottomY + step * 2; y += step) {
+                ctx.beginPath();
+                ctx.moveTo(gx - hw, y + hw);
+                ctx.lineTo(gx + hw, y - hw);
+                ctx.stroke();
+            }
+        } else if (pattern === 'dots') {
+            var stepX = 22 * u;
+            var stepY = 22 * u;
+            startY = Math.floor(topY / stepY) * stepY;
+            for (y = startY; y < bottomY + stepY; y += stepY) {
+                var row = Math.round(y / stepY);
+                for (x = gx - hw + ((row & 1) ? stepX * 0.5 : 0); x < gx + hw + stepX; x += stepX) {
+                    ctx.beginPath();
+                    ctx.arc(x, y, 3.8 * u, 0, TAU);
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(x + 1.2 * u, y + 1.4 * u, 1.6 * u, 0, TAU);
+                    ctx.fillStyle = rgba(scheme.dark, 0.22);
+                    ctx.fill();
+                }
+            }
+        } else if (pattern === 'zigzag') {
+            step = 26 * u;
+            startY = Math.floor(topY / step) * step - step;
+            for (y = startY; y < bottomY + step; y += step) {
+                ctx.beginPath();
+                x = gx - hw - 12 * u;
+                var up = true;
+                ctx.moveTo(x, y);
+                for (; x < gx + hw + 12 * u; x += 12 * u) {
+                    ctx.lineTo(x + 6 * u, y + (up ? 5.5 * u : -5.5 * u));
+                    up = !up;
+                }
+                ctx.strokeStyle = rgba(scheme.markColor, 0.28);
+                ctx.lineWidth = 2.6 * u;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+            }
+        } else if (pattern === 'stars') {
+            var starX = 30 * u;
+            var starY = 34 * u;
+            startY = Math.floor(topY / starY) * starY;
+            for (y = startY; y < bottomY + starY; y += starY) {
+                var starRow = Math.round(y / starY);
+                for (x = gx - hw + ((starRow & 1) ? starX * 0.25 : starX * 0.72); x < gx + hw + starX; x += starX) {
+                    drawStar(ctx, x, y, 5.5 * u, 1.8 * u, 4, 0.2 * (starRow % 3));
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+                    ctx.fill();
+                }
+            }
+        } else if (pattern === 'chevron') {
+            step = 30 * u;
+            startY = Math.floor(topY / step) * step - step;
+            for (y = startY; y < bottomY + step; y += step) {
+                for (x = gx - hw - 8 * u; x < gx + hw + 18 * u; x += 18 * u) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, y + 7 * u);
+                    ctx.lineTo(x + 9 * u, y - 7 * u);
+                    ctx.lineTo(x + 18 * u, y + 7 * u);
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+                    ctx.lineWidth = 4.4 * u;
+                    ctx.lineJoin = 'round';
+                    ctx.lineCap = 'round';
+                    ctx.stroke();
+                }
+            }
+        } else if (pattern === 'waves') {
+            step = 28 * u;
+            startY = Math.floor(topY / step) * step - step;
+            for (y = startY; y < bottomY + step; y += step) {
+                ctx.beginPath();
+                for (x = gx - hw; x <= gx + hw + 4 * u; x += 4 * u) {
+                    var wy = y + Math.sin((x - gx) / (8 * u) + y * 0.05 / u) * 4.5 * u;
+                    if (x <= gx - hw + 0.1) ctx.moveTo(x, wy);
+                    else ctx.lineTo(x, wy);
+                }
+                ctx.strokeStyle = rgba(scheme.markColor, 0.24);
+                ctx.lineWidth = 2.8 * u;
+                ctx.stroke();
+            }
+        }
+        ctx.restore();
+    }
+
+    function drawPencilBody(ctx, gx, topY, bottomY, scheme, u, shine) {
         if (bottomY - topY < 1) return;
         var hw = PENCIL_HALF * u;
         var height = bottomY - topY;
 
         var grad = ctx.createLinearGradient(gx - hw, 0, gx + hw, 0);
         grad.addColorStop(0, scheme.light);
-        grad.addColorStop(0.2, scheme.main);
-        grad.addColorStop(0.72, scheme.main);
+        grad.addColorStop(0.12, scheme.light);
+        grad.addColorStop(0.32, scheme.main);
+        grad.addColorStop(0.68, scheme.main);
+        grad.addColorStop(0.9, scheme.dark);
         grad.addColorStop(1, scheme.dark);
         ctx.fillStyle = grad;
         ctx.fillRect(gx - hw, topY, hw * 2, height);
 
-        // painted highlights and facets
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.34)';
-        ctx.fillRect(gx - 23 * u, topY, 6 * u, height);
-        ctx.fillStyle = 'rgba(11, 12, 16, 0.12)';
-        ctx.fillRect(gx + 10 * u, topY, 5 * u, height);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
-        ctx.fillRect(gx + 24 * u, topY, 4 * u, height);
+        drawPencilPattern(ctx, gx, topY, bottomY, scheme, hw, u);
 
+        // Glassy paint reflections: broad highlight, crisp specular line,
+        // dark reflection band and a soft bounce light on the far edge.
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(gx - hw, topY, hw * 2, height);
+        ctx.clip();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.26)';
+        ctx.fillRect(gx - hw * 0.74, topY, hw * 0.3, height);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.fillRect(gx - hw * 0.42, topY, hw * 0.075, height);
+        ctx.fillStyle = 'rgba(11, 12, 16, 0.12)';
+        ctx.fillRect(gx + hw * 0.22, topY, hw * 0.18, height);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.13)';
+        ctx.fillRect(gx + hw * 0.74, topY, hw * 0.12, height);
+
+        // A slow glossy glint travels down each barrel.
+        var sweep = mod((shine || 0) * 86 * u, height + 170 * u) - 85 * u;
+        ctx.save();
+        ctx.translate(gx, topY + sweep);
+        ctx.rotate(-0.52);
+        var sheen = ctx.createLinearGradient(0, -30 * u, 0, 30 * u);
+        sheen.addColorStop(0, 'rgba(255, 255, 255, 0)');
+        sheen.addColorStop(0.5, 'rgba(255, 255, 255, 0.23)');
+        sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = sheen;
+        ctx.fillRect(-hw * 2.4, -30 * u, hw * 4.8, 60 * u);
+        ctx.restore();
+        ctx.restore();
+
+        // Painted facets and a pencil imprint
         ctx.lineWidth = Math.max(1, 1.5 * u);
         ctx.beginPath();
         ctx.moveTo(gx + 21 * u, topY);
@@ -727,6 +975,19 @@
         ctx.lineTo(gx - 15 * u, bottomY);
         ctx.strokeStyle = 'rgba(11, 12, 16, 0.22)';
         ctx.stroke();
+
+        if (height > 112 * u) {
+            ctx.save();
+            ctx.translate(gx - 2 * u, topY + height * 0.5);
+            ctx.rotate(Math.PI / 2);
+            ctx.font = '700 ' + (11.5 * u) + 'px "Kalam", "Patrick Hand", cursive';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.globalAlpha = 0.72;
+            ctx.fillStyle = scheme.markColor;
+            ctx.fillText(scheme.mark, 0, 0);
+            ctx.restore();
+        }
 
         ctx.strokeStyle = COLORS.ink;
         ctx.lineWidth = 3.2 * u;
@@ -745,7 +1006,7 @@
         var leadBaseY = tip - dir * 15 * u;
 
         var wood = ctx.createLinearGradient(gx - hw, 0, gx + hw, 0);
-        wood.addColorStop(0, '#fbe7c6');
+        wood.addColorStop(0, '#fce9ca');
         wood.addColorStop(0.46, '#f6d7a8');
         wood.addColorStop(1, '#dfb171');
         ctx.beginPath();
@@ -757,6 +1018,16 @@
         ctx.fillStyle = wood;
         ctx.fill();
 
+        // Glossy highlight on the left face of the sharpened wood
+        ctx.beginPath();
+        ctx.moveTo(gx - hw * 0.78, coneBase);
+        ctx.lineTo(gx - neck * 1.25, leadBaseY);
+        ctx.lineTo(gx - neck * 0.4, leadBaseY);
+        ctx.lineTo(gx - hw * 0.32, coneBase);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.32)';
+        ctx.fill();
+
         ctx.strokeStyle = 'rgba(130, 82, 30, 0.36)';
         ctx.lineWidth = 1.6 * u;
         ctx.lineCap = 'round';
@@ -765,9 +1036,11 @@
         ctx.lineTo(gx - neck * 1.9, leadBaseY - dir * 9 * u);
         ctx.moveTo(gx + hw * 0.38, coneBase + dir * 8 * u);
         ctx.lineTo(gx + neck * 0.95, leadBaseY - dir * 9 * u);
+        ctx.moveTo(gx + hw * 0.02, coneBase + dir * 5 * u);
+        ctx.quadraticCurveTo(gx + hw * 0.12, coneBase - dir * 4 * u, gx + neck * 0.35, leadBaseY - dir * 10 * u);
         ctx.stroke();
 
-        // graphite lead
+        // graphite / coloured lead
         ctx.beginPath();
         ctx.moveTo(gx - neck, leadBaseY);
         ctx.lineTo(gx, tip);
@@ -775,11 +1048,13 @@
         ctx.closePath();
         ctx.fillStyle = scheme.lead;
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
-        ctx.lineWidth = Math.max(1, 1.5 * u);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+        ctx.lineWidth = Math.max(1, 1.6 * u);
         ctx.beginPath();
         ctx.moveTo(gx - 1.7 * u, leadBaseY + dir * 3 * u);
         ctx.lineTo(gx - 0.4 * u, tip - dir * 7 * u);
+        ctx.moveTo(gx + 1.1 * u, leadBaseY + dir * 2 * u);
+        ctx.lineTo(gx + 0.8 * u, tip - dir * 10 * u);
         ctx.stroke();
 
         // outline the sharpened silhouette
@@ -805,94 +1080,172 @@
         ctx.stroke();
     }
 
-    function drawPencilTop(ctx, gx, y0, u) {
-        var hw = PENCIL_HALF * u;
-        var eraserH = 24 * u;
-        var ferruleH = 16 * u;
-
-        var eraser = ctx.createLinearGradient(gx - hw, 0, gx + hw, 0);
-        eraser.addColorStop(0, '#ffc1d0');
-        eraser.addColorStop(0.5, '#ff9bb5');
-        eraser.addColorStop(1, '#e77b95');
-        roundedRectPath(ctx, gx - hw, y0, hw * 2, eraserH, 9 * u, 9 * u, 0, 0);
-        ctx.fillStyle = eraser;
-        ctx.fill();
-        ctx.strokeStyle = COLORS.ink;
-        ctx.lineWidth = 3.2 * u;
-        ctx.stroke();
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.34)';
-        ctx.fillRect(gx - 22 * u, y0 + 5 * u, 5 * u, eraserH - 10 * u);
-
-        var fy = y0 + eraserH;
+    function pencilMetal(ctx, gx, hw) {
         var metal = ctx.createLinearGradient(gx - hw, 0, gx + hw, 0);
-        metal.addColorStop(0, '#9ba6bd');
-        metal.addColorStop(0.22, '#eef2f8');
-        metal.addColorStop(0.55, '#cdd5e4');
-        metal.addColorStop(0.84, '#aab4c9');
+        metal.addColorStop(0, '#8f9bb3');
+        metal.addColorStop(0.18, '#f4f7fc');
+        metal.addColorStop(0.45, '#d4dcea');
+        metal.addColorStop(0.72, '#aab4c9');
+        metal.addColorStop(0.88, '#e6ebf4');
         metal.addColorStop(1, '#7f8aa1');
-        ctx.fillStyle = metal;
-        ctx.fillRect(gx - hw, fy, hw * 2, ferruleH);
+        return metal;
+    }
+
+    function drawFerrule(ctx, gx, y, u, scheme) {
+        var hw = PENCIL_HALF * u;
+        var ferruleH = 16 * u;
+        ctx.fillStyle = pencilMetal(ctx, gx, hw);
+        ctx.fillRect(gx - hw, y, hw * 2, ferruleH);
         ctx.strokeStyle = 'rgba(11, 12, 16, 0.28)';
         ctx.lineWidth = 1.5 * u;
         ctx.beginPath();
         for (var i = 0; i < 5; i += 1) {
             var rx = gx - hw + (i + 0.5) * (hw * 2 / 5);
-            ctx.moveTo(rx, fy + 2 * u);
-            ctx.lineTo(rx, fy + ferruleH - 2 * u);
+            ctx.moveTo(rx, y + 2 * u);
+            ctx.lineTo(rx, y + ferruleH - 2 * u);
         }
         ctx.stroke();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.fillRect(gx - hw * 0.68, y + 2.4 * u, hw * 0.14, ferruleH - 4.8 * u);
         ctx.strokeStyle = COLORS.ink;
         ctx.lineWidth = 3.2 * u;
         ctx.lineJoin = 'round';
-        ctx.strokeRect(gx - hw, fy, hw * 2, ferruleH);
+        ctx.strokeRect(gx - hw, y, hw * 2, ferruleH);
     }
 
-    function drawPencilBottom(ctx, gx, y0, u) {
+    function drawPencilCapEnd(ctx, gx, y0, u, scheme, isBottom) {
         var hw = PENCIL_HALF * u;
-        var ferruleH = 16 * u;
-        var eraserH = 24 * u;
+        var capH = 26 * u;
+        var bandH = 14 * u;
+        var bandY = isBottom ? y0 : y0 + capH;
+        var capY = isBottom ? y0 + bandH : y0;
 
-        var metal = ctx.createLinearGradient(gx - hw, 0, gx + hw, 0);
-        metal.addColorStop(0, '#9ba6bd');
-        metal.addColorStop(0.22, '#eef2f8');
-        metal.addColorStop(0.55, '#cdd5e4');
-        metal.addColorStop(0.84, '#aab4c9');
-        metal.addColorStop(1, '#7f8aa1');
-        ctx.fillStyle = metal;
-        ctx.fillRect(gx - hw, y0, hw * 2, ferruleH);
-        ctx.strokeStyle = 'rgba(11, 12, 16, 0.28)';
-        ctx.lineWidth = 1.5 * u;
+        // metal band
+        ctx.fillStyle = pencilMetal(ctx, gx, hw);
+        ctx.fillRect(gx - hw, bandY, hw * 2, bandH);
+        ctx.strokeStyle = 'rgba(11, 12, 16, 0.26)';
+        ctx.lineWidth = 1.4 * u;
         ctx.beginPath();
-        for (var i = 0; i < 5; i += 1) {
-            var rx = gx - hw + (i + 0.5) * (hw * 2 / 5);
-            ctx.moveTo(rx, y0 + 2 * u);
-            ctx.lineTo(rx, y0 + ferruleH - 2 * u);
-        }
+        ctx.moveTo(gx - hw, bandY + bandH * 0.5);
+        ctx.lineTo(gx + hw, bandY + bandH * 0.5);
         ctx.stroke();
         ctx.strokeStyle = COLORS.ink;
         ctx.lineWidth = 3.2 * u;
-        ctx.strokeRect(gx - hw, y0, hw * 2, ferruleH);
+        ctx.strokeRect(gx - hw, bandY, hw * 2, bandH);
 
-        var ey = y0 + ferruleH;
-        var eraser = ctx.createLinearGradient(gx - hw, 0, gx + hw, 0);
-        eraser.addColorStop(0, '#ffc1d0');
-        eraser.addColorStop(0.5, '#ff9bb5');
-        eraser.addColorStop(1, '#e77b95');
-        roundedRectPath(ctx, gx - hw, ey, hw * 2, eraserH + 3 * u, 0, 0, 8 * u, 8 * u);
-        ctx.fillStyle = eraser;
+        // glossy cap, tinted with the pencil colour
+        var capGrad = ctx.createLinearGradient(gx - hw, 0, gx + hw, 0);
+        capGrad.addColorStop(0, scheme.light);
+        capGrad.addColorStop(0.18, scheme.main);
+        capGrad.addColorStop(0.7, scheme.main);
+        capGrad.addColorStop(1, scheme.dark);
+        if (isBottom) {
+            roundedRectPath(ctx, gx - hw, capY, hw * 2, capH, 0, 0, 13 * u, 13 * u);
+        } else {
+            roundedRectPath(ctx, gx - hw, capY, hw * 2, capH, 13 * u, 13 * u, 0, 0);
+        }
+        ctx.fillStyle = capGrad;
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.34)';
+        ctx.fillRect(gx - hw * 0.7, capY + 4 * u, hw * 0.22, capH - 8 * u);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
+        ctx.fillRect(gx - hw * 0.42, capY + 4 * u, hw * 0.06, capH - 8 * u);
+        ctx.strokeStyle = COLORS.ink;
+        ctx.lineWidth = 3.2 * u;
+        ctx.lineJoin = 'round';
+        if (isBottom) {
+            roundedRectPath(ctx, gx - hw, capY, hw * 2, capH, 0, 0, 13 * u, 13 * u);
+        } else {
+            roundedRectPath(ctx, gx - hw, capY, hw * 2, capH, 13 * u, 13 * u, 0, 0);
+        }
+        ctx.stroke();
+
+        // pocket clip
+        var clipX = gx - hw * 0.58;
+        var clipY = y0 + 4.5 * u;
+        var clipH = 31 * u;
+        roundedRectPath(ctx, clipX, clipY, 6.5 * u, clipH, 3.2 * u, 3.2 * u, 3.2 * u, 3.2 * u);
+        ctx.fillStyle = '#eef2f8';
+        ctx.fill();
+        ctx.strokeStyle = COLORS.ink;
+        ctx.lineWidth = 2.2 * u;
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(11, 12, 16, 0.28)';
+        ctx.lineWidth = 1.2 * u;
+        ctx.beginPath();
+        ctx.moveTo(clipX + 3.2 * u, clipY + 5 * u);
+        ctx.lineTo(clipX + 3.2 * u, clipY + clipH - 5 * u);
+        ctx.stroke();
+    }
+
+    function drawPencilTop(ctx, gx, y0, u, scheme) {
+        if (scheme.end === 'cap') {
+            drawPencilCapEnd(ctx, gx, y0, u, scheme, false);
+            return;
+        }
+        var hw = PENCIL_HALF * u;
+        var eraserH = 24 * u;
+        var eraser = scheme.eraser;
+
+        var eraserGrad = ctx.createLinearGradient(gx - hw, 0, gx + hw, 0);
+        eraserGrad.addColorStop(0, eraser[0]);
+        eraserGrad.addColorStop(0.5, eraser[1]);
+        eraserGrad.addColorStop(1, eraser[2]);
+        roundedRectPath(ctx, gx - hw, y0, hw * 2, eraserH, 9 * u, 9 * u, 0, 0);
+        ctx.fillStyle = eraserGrad;
         ctx.fill();
         ctx.strokeStyle = COLORS.ink;
         ctx.lineWidth = 3.2 * u;
         ctx.stroke();
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.34)';
-        ctx.fillRect(gx - 22 * u, ey + 4 * u, 5 * u, eraserH - 8 * u);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+        ctx.fillRect(gx - hw * 0.68, y0 + 5 * u, hw * 0.16, eraserH - 10 * u);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+        ctx.fillRect(gx - hw * 0.42, y0 + 5 * u, hw * 0.055, eraserH - 11 * u);
+
+        drawFerrule(ctx, gx, y0 + eraserH, u, scheme);
+    }
+
+    function drawPencilBottom(ctx, gx, y0, u, scheme) {
+        if (scheme.end === 'cap') {
+            drawPencilCapEnd(ctx, gx, y0, u, scheme, true);
+            return;
+        }
+        var hw = PENCIL_HALF * u;
+        var ferruleH = 16 * u;
+        var eraserH = 24 * u;
+
+        drawFerrule(ctx, gx, y0, u, scheme);
+
+        var ey = y0 + ferruleH;
+        var eraser = scheme.eraser;
+        var eraserGrad = ctx.createLinearGradient(gx - hw, 0, gx + hw, 0);
+        eraserGrad.addColorStop(0, eraser[0]);
+        eraserGrad.addColorStop(0.5, eraser[1]);
+        eraserGrad.addColorStop(1, eraser[2]);
+        roundedRectPath(ctx, gx - hw, ey, hw * 2, eraserH + 3 * u, 0, 0, 8 * u, 8 * u);
+        ctx.fillStyle = eraserGrad;
+        ctx.fill();
+        ctx.strokeStyle = COLORS.ink;
+        ctx.lineWidth = 3.2 * u;
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+        ctx.fillRect(gx - hw * 0.68, ey + 4 * u, hw * 0.16, eraserH - 8 * u);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+        ctx.fillRect(gx - hw * 0.42, ey + 4 * u, hw * 0.055, eraserH - 9 * u);
+    }
+
+    function schemeForGate(gate, which) {
+        var index = gate[which] !== undefined ? gate[which] : gate.scheme;
+        return PENCIL_SCHEMES[mod(index, PENCIL_SCHEMES.length)];
     }
 
     function drawPencilGate(ctx, gate, gy, u, time) {
         var gx = gate.x;
         var top = gate.effectiveCenter - gate.gapSize / 2;
         var bottom = gate.effectiveCenter + gate.gapSize / 2;
-        var scheme = PENCIL_SCHEMES[mod(gate.scheme, PENCIL_SCHEMES.length)];
+        var schemeTop = schemeForGate(gate, 'schemeTop');
+        var schemeBottom = schemeForGate(gate, 'schemeBottom');
+        var shine = gate.shine !== undefined ? gate.shine : time;
         var cone = CONE_H * u;
         var topOrigin = 14 * u;
         var accessory = 40 * u;
@@ -900,24 +1253,56 @@
         // hanging pencil (tip points down)
         var topConeBase = top - cone;
         if (topConeBase - (topOrigin + accessory) >= 14 * u) {
-            drawPencilBody(ctx, gx, topOrigin + accessory, topConeBase, scheme, u);
-            drawPencilCone(ctx, gx, topConeBase, top, scheme, u, 1);
-            drawPencilTop(ctx, gx, topOrigin, u);
+            drawPencilBody(ctx, gx, topOrigin + accessory, topConeBase, schemeTop, u, shine);
+            drawPencilCone(ctx, gx, topConeBase, top, schemeTop, u, 1);
+            drawPencilTop(ctx, gx, topOrigin, u, schemeTop);
         } else {
-            drawPencilBody(ctx, gx, -12 * u, topConeBase, scheme, u);
-            drawPencilCone(ctx, gx, topConeBase, top, scheme, u, 1);
+            drawPencilBody(ctx, gx, -12 * u, topConeBase, schemeTop, u, shine);
+            drawPencilCone(ctx, gx, topConeBase, top, schemeTop, u, 1);
         }
 
         // grounded pencil (tip points up)
         var bottomConeBase = bottom + cone;
         if ((gy - accessory) - bottomConeBase >= 14 * u) {
-            drawPencilBody(ctx, gx, bottomConeBase, gy - accessory, scheme, u);
-            drawPencilCone(ctx, gx, bottomConeBase, bottom, scheme, u, -1);
-            drawPencilBottom(ctx, gx, gy - accessory, u);
+            drawPencilBody(ctx, gx, bottomConeBase, gy - accessory, schemeBottom, u, shine + 1.7);
+            drawPencilCone(ctx, gx, bottomConeBase, bottom, schemeBottom, u, -1);
+            drawPencilBottom(ctx, gx, gy - accessory, u, schemeBottom);
         } else {
-            drawPencilBody(ctx, gx, bottomConeBase, gy + 10 * u, scheme, u);
-            drawPencilCone(ctx, gx, bottomConeBase, bottom, scheme, u, -1);
+            drawPencilBody(ctx, gx, bottomConeBase, gy + 10 * u, schemeBottom, u, shine + 1.7);
+            drawPencilCone(ctx, gx, bottomConeBase, bottom, schemeBottom, u, -1);
         }
+    }
+
+    /* Reflected caps, barrels and the little bird on the glossy paper floor. */
+    function drawGateReflection(ctx, gate, gy, u, W, H) {
+        var bottom = gate.effectiveCenter + gate.gapSize / 2;
+        var accessory = 40 * u;
+        var bottomConeBase = bottom + CONE_H * u;
+        if ((gy - accessory) - bottomConeBase < 14 * u) return;
+        var schemeBottom = schemeForGate(gate, 'schemeBottom');
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, gy, W, H - gy);
+        ctx.clip();
+        ctx.translate(0, gy * 2);
+        ctx.scale(1, -1);
+        ctx.globalAlpha = 0.16;
+        drawPencilBottom(ctx, gate.x, gy - accessory, u, schemeBottom);
+        ctx.restore();
+    }
+
+    function drawBirdReflection(ctx, W, H, gy, b) {
+        var mirrorY = gy * 2 - b.y;
+        if (mirrorY - 64 > H) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, gy, W, H - gy);
+        ctx.clip();
+        ctx.translate(0, gy * 2);
+        ctx.scale(1, -1);
+        ctx.globalAlpha = 0.15;
+        drawBird(ctx, b);
+        ctx.restore();
     }
 
     /* ---------------------------------------------------------------------- */
@@ -968,6 +1353,15 @@
         ctx.strokeStyle = outline;
         ctx.lineWidth = 2.9;
         ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        // glossy highlight along the top of the wing
+        ctx.beginPath();
+        ctx.moveTo(2, -6);
+        ctx.quadraticCurveTo(-14, -14, -32, -8);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
         ctx.stroke();
 
         ctx.strokeStyle = featherLine;
@@ -1042,6 +1436,25 @@
         ctx.lineWidth = 2.9;
         ctx.stroke();
 
+        // Glassy body reflections: soft sky shine, crisp glint and a warm bounce
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 27.5, 24.5, 0, 0, TAU);
+        ctx.clip();
+        ctx.beginPath();
+        ctx.ellipse(-9, -15, 13, 5.4, -0.5, 0, TAU);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(-14, -11.5, 2.1, 0, TAU);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.66)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(16, 17, 13, 5, 0.35, 0, TAU);
+        ctx.fillStyle = 'rgba(255, 226, 122, 0.24)';
+        ctx.fill();
+        ctx.restore();
+
         // butter belly patch
         ctx.save();
         ctx.translate(6, 9);
@@ -1087,6 +1500,10 @@
         ctx.arc(16.5, -8.8, 1.45, 0, TAU);
         ctx.fillStyle = '#ffffff';
         ctx.fill();
+        ctx.beginPath();
+        ctx.arc(13.2, -10.4, 0.72, 0, TAU);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.fill();
         var blink = clamp(b.blink || 0, 0, 1);
         if (blink > 0) {
             var lid = 19 * blink + 0.5;
@@ -1129,6 +1546,13 @@
         ctx.strokeStyle = ink;
         ctx.lineWidth = 2.5;
         ctx.lineJoin = 'round';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(24, -2.5);
+        ctx.quadraticCurveTo(31, -2.8, 38.5, -1.2);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.52)';
+        ctx.lineWidth = 1.8;
+        ctx.lineCap = 'round';
         ctx.stroke();
 
         ctx.beginPath();
@@ -1363,7 +1787,8 @@
             gapSize: gap,
             effectiveCenter: center,
             passed: false,
-            scheme: PENCIL_ORDER[run.gateCount % PENCIL_ORDER.length],
+            schemeTop: PENCIL_ORDER[run.gateCount % PENCIL_ORDER.length],
+            schemeBottom: PENCIL_ORDER[(run.gateCount + 4) % PENCIL_ORDER.length],
             wobbleAmp: wobble,
             wobblePhase: rand(0, TAU),
             shine: rand(0, TAU)
@@ -1837,6 +2262,15 @@
         }
 
         drawAmbient(ctx, gameW, WORLD_H, ambient.time, ambient.scroll, GROUND_H);
+
+        // Floor reflections first, then the pencils and bird above them.
+        for (var r = 0; r < run.gates.length; r += 1) {
+            var reflectedGate = run.gates[r];
+            if (reflectedGate.x > -120 && reflectedGate.x < gameW + 120) {
+                drawGateReflection(ctx, reflectedGate, GY, 1, gameW, WORLD_H);
+            }
+        }
+        drawBirdReflection(ctx, gameW, WORLD_H, GY, bird);
 
         for (var i = 0; i < run.gates.length; i += 1) {
             var gate = run.gates[i];

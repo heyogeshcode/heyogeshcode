@@ -31,7 +31,7 @@ Excalifont — plus **Wing Dash**, a little tap-to-fly game I drew, coded and
 tuned from scratch.
 
 - 🕹️ **Play Wing Dash:** <https://heyogeshcode.github.io/wing-dash/> (also linked from the portfolio's **Play** section)
-- 🐦 One button, one determined bird, a sky full of giant pencils. No build step, no libraries, and every sound is synthesized in the browser.
+- 🐦 One button, one determined bird, a sky full of eight patterned giant pencils with glossy highlights and floor reflections. No build step, no libraries, and every sound is synthesized in the browser.
 - 💾 Best score, top five runs, games played and mute preference stay in a cookie on your device.
 - ⌨️ **Controls:** tap / click / `Space` / `↑` to flap, `Esc` to pause, `M` to mute.
 - 🖥️ **Run the site locally:**
